@@ -405,7 +405,8 @@ git push
 - Always check `git status` before running commands  
 - Use branches for features & experiments  
 - Commit often with meaningful messages  
-- Use `.gitignore` to keep your repo clean  
+- Use `.gitignore` to keep your repo clean
+- Use `.gitkeep` to keep empty directory. 
 - Be careful with **`reset --hard`** (it deletes work!)  
 
 
