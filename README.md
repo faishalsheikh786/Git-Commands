@@ -307,9 +307,107 @@ git revert <commit-hash>
 
 ---
 
+## 🌐 9. GitHub Basics
+
+**GitHub** is a hosting platform for Git repositories.  
+You can put your own Git repos on GitHub, access them from anywhere, and share them with people around the world.
+
+### Clone a repository
+Make sure you are **not inside of a repo** when you clone!  
+This creates a new repository on your machine with the full Git history.  
+```bash
+git clone <url>
+```
+
+### Generating SSH key
+1. Generate key  
+```bash
+ssh-keygen -t ed25519 -C "your_email@example.com"
+```
+2. Copy to clipboard  
+```bash
+cat ~/.ssh/id_ed25519.pub | clip
+```
+3. Add the SSH Key to your GitHub account.
+
+---
+
+### Getting Your Code on GitHub
+
+**Option 1:** If you already have a local repo  
+- Create a new repo on GitHub  
+- Add it as a remote  
+- Push your changes  
+
+**Option 2:** If starting fresh  
+- Create a new repo on GitHub  
+- Clone it locally  
+- Do your work  
+- Push your changes  
+
+---
+
+### Remote Management
+
+#### View existing remotes
+```bash
+git remote
+```
+```bash
+git remote -v
+```
+Shows all remotes linked to your repository.
+
+#### Add a new remote
+A remote is both a URL and a label.  
+```bash
+git remote add <name> <url>
+```
+*When you clone a GitHub repo, the default remote name is `origin` (most people keep it).*
+  
+#### Rename a remote
+```bash
+git remote rename <old> <new>
+```
+
+#### Remove a remote
+```bash
+git remote remove <name>
+```
+
+---
+
+### Pushing Code
+
+#### Push a branch to a remote
+```bash
+git push <remote> <branch>
+```
+
+#### Push with custom mapping
+```bash
+git push <remote> <local-branch>:<remote-branch>
+```
+
+#### Push and set upstream (recommended)
+This remembers the remote branch for future pushes.  
+```bash
+git push -u <remote> <branch>
+```
+Now you can simply run:
+```bash
+git push
+```
+
+---
+
 ## ✅ Final Notes
 - Always check `git status` before running commands  
 - Use branches for features & experiments  
 - Commit often with meaningful messages  
 - Use `.gitignore` to keep your repo clean  
 - Be careful with **`reset --hard`** (it deletes work!)  
+
+
+
+
